@@ -1,0 +1,18 @@
+{
+  "name": "KotobaFlow — Speak & Learn Japanese",
+  "short_name": "KotobaFlow",
+  "description": "Active Listen & Speak Japanese learning with adaptive SRS, just-in-time grammar, and English-to-Japanese lookup.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#2B3A67",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
