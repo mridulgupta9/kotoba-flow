@@ -1,5 +1,8 @@
 # KotobaFlow (ことばフロー)
 
+**Live App:** https://mridulgupta9.github.io/kotoba-flow/  
+**Roadmap & To-Do:** [ROADMAP.md](./ROADMAP.md)
+
 A mobile-first Japanese learning web app & PWA focused on **active listening and speaking**, **adaptive spaced repetition**, **just-in-time grammar**, and **English → Japanese lookup**.
 
 ## Features
