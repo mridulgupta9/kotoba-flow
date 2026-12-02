@@ -6,7 +6,9 @@ import {
   getDueWords,
   gradeWord,
   recordSpokenPractice,
-  isGrammarLearned
+  isGrammarLearned,
+  getDailyProgress,
+  getShareSummaryText
 } from '../storage.js';
 import {
   speakJapanese,
@@ -62,6 +64,7 @@ export function renderSpeakView(container, ctx) {
   const showRomaji = scriptMode === 'romaji';
   const hasGemini = Boolean(state.settings.geminiApiKey);
   const progressPct = Math.round(((sessionIndex + 1) / sessionPrompts.length) * 100);
+  const daily = getDailyProgress();
 
   const grammarBadgesHtml = (prompt.grammarIds || [])
     .map((gid) => {
@@ -75,6 +78,26 @@ export function renderSpeakView(container, ctx) {
     .join('');
 
   container.innerHTML = `
+    <div class="card daily-win-card">
+      <div class="row-between">
+        <strong style="font-size:0.86rem;">
+          ${daily.allDone ? '🎉 Today’s 3-Min Win Complete!' : `🔥 Today’s 3-Min Win (${daily.completedCount}/3)`}
+        </strong>
+        <button class="btn btn-outline btn-sm" id="btn-share-daily">📤 Share</button>
+      </div>
+      <div class="daily-pills">
+        <span class="daily-pill ${daily.spoken >= daily.spokenGoal ? 'done' : ''}">
+          ${daily.spoken >= daily.spokenGoal ? '✓' : '🎙'} Speak ${Math.min(daily.spoken, daily.spokenGoal)}/${daily.spokenGoal}
+        </span>
+        <button class="daily-pill ${daily.reviewed >= daily.reviewedGoal ? 'done' : ''}" data-jump="vocab">
+          ${daily.reviewed >= daily.reviewedGoal ? '✓' : '🗂'} Vocab ${Math.min(daily.reviewed, daily.reviewedGoal)}/${daily.reviewedGoal}
+        </button>
+        <button class="daily-pill ${daily.quizzes >= daily.quizzesGoal ? 'done' : ''}" data-jump="quiz">
+          ${daily.quizzes >= daily.quizzesGoal ? '✓' : '⚡'} Quiz ${Math.min(daily.quizzes, daily.quizzesGoal)}/${daily.quizzesGoal}
+        </button>
+      </div>
+    </div>
+
     <div class="session-strip">
       <span>5-Min Speak (${sessionIndex + 1}/${sessionPrompts.length})</span>
       <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
@@ -127,6 +150,27 @@ export function renderSpeakView(container, ctx) {
   `;
 
   // Wire buttons
+  container.querySelector('#btn-share-daily').onclick = async () => {
+    const text = getShareSummaryText();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'KotobaFlow', text });
+        return;
+      } catch {
+        // fallback to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      ctx.showToast('Copied today’s score! Send it to your friend.');
+    } catch {
+      ctx.showToast(text);
+    }
+  };
+  container.querySelectorAll('[data-jump]').forEach((btn) => {
+    btn.onclick = () => ctx.switchTab && ctx.switchTab(btn.dataset.jump);
+  });
+
   container.querySelector('#btn-play-normal').onclick = () => speakJapanese(prompt.questionJa);
   container.querySelector('#btn-play-slow').onclick = () => speakJapanese(prompt.questionJa, 0.7);
   container.querySelector('#btn-toggle-hint').onclick = () => {

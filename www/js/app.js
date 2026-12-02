@@ -215,7 +215,8 @@ function renderActiveView() {
     autoDripped: autoDrippedCount,
     showToast,
     updateHeaderStats,
-    openGrammarModal
+    openGrammarModal,
+    switchTab
   };
   if (activeTab === 'speak') renderSpeakView(mainView, ctx);
   else if (activeTab === 'vocab') renderVocabView(mainView, ctx);

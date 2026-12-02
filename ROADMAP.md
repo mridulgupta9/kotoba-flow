@@ -12,6 +12,7 @@ Live app: **https://mridulgupta9.github.io/kotoba-flow/**
 - [x] **Just-in-Time Grammar:** Clickable `+ New Grammar` chips on Speak prompts opening 60-second micro-lessons
 - [x] **2–3 Min Quick Quizzes:** Hiragana Sprint, Katakana Sprint, Important Kanji (40), Grammar Types, and Mixed Warmup
 - [x] **Kana Refresher:** Full Hiragana/Katakana chart with audio and quick quiz
+- [x] **3-Minute Daily Win & Share Score:** Daily mini-checklist (`2 Speak + 3 Vocab + 1 Quiz`) and one-tap shareable score card
 - [x] **GitHub Pages Deployment:** Auto-deployed live HTTPS link
 
 ---
@@ -40,6 +41,8 @@ Live app: **https://mridulgupta9.github.io/kotoba-flow/**
 - [ ] **Hands-Free Commute Mode:** Auto-plays question → chime → listens → gives feedback → advances without touching the screen
 - [ ] **Casual vs. Polite Peek:** Toggle a quick casual equivalent on Speak answers (e.g. `食べたいです` → `食べたい！`)
 - [ ] **Tricky-Word ("Leech") Rescue:** Automatically surface words missed 3+ times in a fresh Speak prompt or mini-quiz
+- [ ] **Streak Freeze (1/week):** Protect your streak on busy days so one missed day doesn't reset momentum
+- [ ] **Weekly Voice Progress Bookmark:** Save one spoken clip per week to hear your improvement over time
 
 ---
 

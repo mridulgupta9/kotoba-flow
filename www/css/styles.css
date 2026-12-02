@@ -742,3 +742,33 @@ textarea.input {
   color: var(--accent);
   border: 1px solid var(--accent);
 }
+
+.daily-win-card {
+  padding: 12px 14px;
+}
+
+.daily-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.daily-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.daily-pill.done {
+  background: var(--green-soft);
+  border-color: rgba(46, 125, 91, 0.35);
+  color: var(--green);
+}

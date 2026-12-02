@@ -22,6 +22,12 @@ const DEFAULT_STATE = {
     totalReviewed: 0
   },
   quizBestScores: {},
+  dailyActivity: {
+    date: null,
+    spoken: 0,
+    reviewed: 0,
+    quizzes: 0
+  },
   lastDripDate: null
 };
 
@@ -37,7 +43,8 @@ function loadState() {
       ...parsed,
       settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
       stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
-      quizBestScores: { ...(parsed.quizBestScores || {}) }
+      quizBestScores: { ...(parsed.quizBestScores || {}) },
+      dailyActivity: { ...DEFAULT_STATE.dailyActivity, ...(parsed.dailyActivity || {}) }
     };
   } catch {
     return structuredClone(DEFAULT_STATE);
@@ -231,12 +238,56 @@ export function gradeWord(wordId, quality) {
   p.lastReviewed = now;
   state.vocabProgress[wordId] = p;
   state.stats.totalReviewed += 1;
+  ensureTodayActivity().reviewed += 1;
   touchStreak();
   saveState();
 }
 
+function ensureTodayActivity() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.dailyActivity.date !== today) {
+    state.dailyActivity = { date: today, spoken: 0, reviewed: 0, quizzes: 0 };
+  }
+  return state.dailyActivity;
+}
+
+export function getDailyProgress() {
+  const d = ensureTodayActivity();
+  const spokenGoal = 2;
+  const reviewedGoal = 3;
+  const quizzesGoal = 1;
+  const completedCount =
+    (d.spoken >= spokenGoal ? 1 : 0) +
+    (d.reviewed >= reviewedGoal ? 1 : 0) +
+    (d.quizzes >= quizzesGoal ? 1 : 0);
+  return {
+    spoken: d.spoken,
+    spokenGoal,
+    reviewed: d.reviewed,
+    reviewedGoal,
+    quizzes: d.quizzes,
+    quizzesGoal,
+    completedCount,
+    allDone: completedCount === 3
+  };
+}
+
+export function getShareSummaryText() {
+  const d = getDailyProgress();
+  const streak = state.stats.streakDays || 1;
+  const check = (done) => (done ? '✅' : '⬜');
+  return [
+    `KotobaFlow • Day ${streak} 🇯🇵`,
+    `${check(d.spoken >= d.spokenGoal)} Speak ${d.spoken}/${d.spokenGoal}`,
+    `${check(d.reviewed >= d.reviewedGoal)} Vocab ${d.reviewed}/${d.reviewedGoal}`,
+    `${check(d.quizzes >= d.quizzesGoal)} Quiz ${d.quizzes}/${d.quizzesGoal}`,
+    'https://mridulgupta9.github.io/kotoba-flow/'
+  ].join('\n');
+}
+
 export function recordSpokenPractice() {
   state.stats.totalSpoken += 1;
+  ensureTodayActivity().spoken += 1;
   touchStreak();
   saveState();
 }
@@ -246,6 +297,7 @@ export function recordQuizScore(quizId, score, total) {
   if (!prev || score > prev.score) {
     state.quizBestScores[quizId] = { score, total, updatedAt: Date.now() };
   }
+  ensureTodayActivity().quizzes += 1;
   touchStreak();
   saveState();
 }
